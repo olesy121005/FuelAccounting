@@ -1,0 +1,37 @@
+﻿@model List<FuelAccounting.Models.FuelReceipt>
+
+<div class="card">
+    <h3>Прием топлива</h3>
+
+    <form method="post" action="/FuelReceipt/Add">
+        <input name="FuelType" placeholder="Тип топлива" />
+        <input name="Supplier" placeholder="Поставщик" />
+        <input name="Quantity" placeholder="Кол-во (л)" />
+        <input name="PricePerLiter" placeholder="Цена за л" />
+        <button>Добавить прием</button>
+    </form>
+</div>
+
+<div class="card">
+    <table>
+        <tr>
+            <th>Тип</th>
+            <th>Поставщик</th>
+            <th>Кол-во</th>
+            <th>Цена</th>
+            <th>Сумма</th>
+            <th>Дата</th>
+        </tr>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.FuelType</td>
+                <td>@r.Supplier</td>
+                <td>@r.Quantity</td>
+                <td>@r.PricePerLiter</td>
+                <td>@r.TotalAmount</td>
+                <td>@r.ReceiptDate</td>
+            </tr>
+        }
+    </table>
+</div>
